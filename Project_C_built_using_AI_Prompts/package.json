@@ -1,0 +1,36 @@
+{
+  "name": "hybridframework",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "pretest": "npm run allure:clean",
+    "test": "playwright test",
+    "pretest:login": "npm run allure:clean",
+    "test:login": "playwright test --project=login",
+    "pretest:employees": "npm run allure:clean",
+    "test:employees": "playwright test --project=chromium",
+    "report": "playwright show-report",
+    "allure:clean": "node -e \"require('fs').rmSync('allure-results',{recursive:true,force:true})\"",
+    "allure:generate": "allure generate allure-results --clean",
+    "allure:open": "allure open allure-report --host 127.0.0.1",
+    "report:allure": "npm run allure:generate && npm run allure:open",
+    "typecheck": "tsc --noEmit"
+  },
+  "keywords": [],
+  "type": "commonjs",
+  "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^26.6.12",
+    "@types/pg": "^8.23.1",
+    "allure": "^3.34.1",
+    "allure-playwright": "^3.17.0",
+    "typescript": "^7.1.2"
+  },
+  "dependencies": {
+    "excel": "^1.0.1",
+    "pdf-parse": "^2.4.5",
+    "pg": "^8.23.1",
+    "xlsx": "^0.18.5"
+  }
+}
