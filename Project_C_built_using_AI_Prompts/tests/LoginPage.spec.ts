@@ -8,19 +8,19 @@ test.describe('Handling loginpage', () => {
         await loginPage.open();
     });
 
-    test('Check the orange HRM logo', async ({ loginPage }) => {
+    test('Check the orange HRM logo', {tag: ['@uat','@regression']}, async ({ loginPage }) => {
         await loginPage.expectCompanyLogo();
     });
 
-    test('Check the employee logo', async ({ loginPage }) => {
+    test('Check the employee logo', {tag: ['@uat','@regression']}, async ({ loginPage }) => {
         await loginPage.expectEmployeeImage();
     });
 
-    test('Check the text in the loginpage', async ({ loginPage }) => {
+    test('Check the text in the loginpage', {tag: ['@uat','@smoke']}, async ({ loginPage }) => {
         await loginPage.expectIntroText();
     });
 
-    test('Login into the application', async ({ loginPage, pimPage }) => {
+    test('Login into the application', {tag: ['@uat','@smoke']}, async ({ loginPage, pimPage }) => {
         await loginPage.login(env.username, env.password);
         await pimPage.expectLoggedInAs(env.username);
     });

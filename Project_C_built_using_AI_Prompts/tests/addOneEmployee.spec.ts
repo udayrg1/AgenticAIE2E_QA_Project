@@ -5,7 +5,7 @@ import employee from '../test-data/employee.json';
 
 test.describe('Add one employee', () => {
 
-    test('Adding one employee', async ({ pimPage, addEmployeePage, reviewPage, employeeListPage }) => {
+    test('Adding one employee', {tag: ['@regression','@smoke']}, async ({ pimPage, addEmployeePage, reviewPage, employeeListPage }) => {
         await pimPage.open();
         await pimPage.expectLoggedInAs(env.username);
         await pimPage.screenshot('HomePage');

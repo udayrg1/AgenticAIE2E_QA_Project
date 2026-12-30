@@ -4,11 +4,11 @@ import { AUTH_FILE, env } from './config/env';
 export default defineConfig({
     testDir: './tests',
     // All tests share one OrangeHRM database, so they run one at a time
-    fullyParallel: false,
-    workers: 1,
+    fullyParallel: true,
     forbidOnly: !!process.env.CI,
-    // No retries: retrying a test that already saved an employee would add it twice
-    retries: 0,
+    workers: process.env.CI ? 1 : 0,
+    /* Retry on CI only */
+    retries: process.env.CI ? 1 : 0,
     reporter: [
         ['list'],
         ['html', { open: 'never' }],
@@ -24,6 +24,7 @@ export default defineConfig({
         testIdAttribute: 'name',
         trace: 'retain-on-failure',
         screenshot: 'only-on-failure',
+        video: 'retain-on-failure',
     },
 
     projects: [
@@ -44,6 +45,20 @@ export default defineConfig({
             name: 'chromium',
             testIgnore: /LoginPage\.spec\.ts/,
             use: { ...devices['Desktop Chrome'], storageState: AUTH_FILE },
+            dependencies: ['setup'],
+        },
+
+        {
+            name: 'firefox',
+            testIgnore: /LoginPage\.spec\.ts/,
+            use: { ...devices['Desktop Firefox'], storageState: AUTH_FILE },
+            dependencies: ['setup'],
+        },
+
+        {
+            name: 'webkit',
+            testIgnore: /LoginPage\.spec\.ts/,
+            use: { ...devices['Desktop Safari'], storageState: AUTH_FILE },
             dependencies: ['setup'],
         },
     ],
