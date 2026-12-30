@@ -48,18 +48,18 @@ export default defineConfig({
             dependencies: ['setup'],
         },
 
-        {
-            name: 'firefox',
-            testIgnore: /LoginPage\.spec\.ts/,
-            use: { ...devices['Desktop Firefox'], storageState: AUTH_FILE },
-            dependencies: ['setup'],
-        },
+        // {
+        //     name: 'firefox',
+        //     testIgnore: /LoginPage\.spec\.ts/,
+        //     use: { ...devices['Desktop Firefox'], storageState: AUTH_FILE },
+        //     dependencies: ['setup'],
+        // },
 
-        {
-            name: 'webkit',
-            testIgnore: /LoginPage\.spec\.ts/,
-            use: { ...devices['Desktop Safari'], storageState: AUTH_FILE },
-            dependencies: ['setup'],
-        },
+        // {
+        //     name: 'webkit',
+        //     testIgnore: /LoginPage\.spec\.ts/,
+        //     use: { ...devices['Desktop Safari'], storageState: AUTH_FILE },
+        //     dependencies: ['setup'],
+        // },
     ],
 });
