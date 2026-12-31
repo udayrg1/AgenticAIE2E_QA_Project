@@ -8,11 +8,11 @@ test.describe('Handling loginpage', () => {
         await loginPage.open();
     });
 
-    test('Check the orange HRM logo', {tag: ['@uat','@regression']}, async ({ loginPage }) => {
+    test('Check the orange HRM logo', {tag: ['@uat','@smoke']}, async ({ loginPage }) => {
         await loginPage.expectCompanyLogo();
     });
 
-    test('Check the employee logo', {tag: ['@uat','@regression']}, async ({ loginPage }) => {
+    test('Check the employee logo', {tag: ['@uat','@smoke']}, async ({ loginPage }) => {
         await loginPage.expectEmployeeImage();
     });
 
